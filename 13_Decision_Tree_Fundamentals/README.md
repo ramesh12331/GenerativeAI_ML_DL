@@ -1,145 +1,106 @@
+
+
 # 🌳 Chapter 13: Decision Tree – Fundamentals
 
 ## 🎯 1. Learning Objectives
 
 After completing this chapter, you will understand:
 
-- What a Decision Tree is.
-- How a Decision Tree makes predictions.
-- Root Node, Decision Node, Leaf Node, Branch and Split.
-- Classification and Regression Trees.
-- Entropy and Information Gain.
+- What is a Decision Tree?
+- How a Decision Tree works.
+- Root Node, Decision Node, Leaf Node and Branch.
+- Classification Tree vs Regression Tree.
 - Gini Impurity.
+- Entropy.
+- Information Gain.
 - How a tree selects the best feature.
-- Overfitting and underfitting in Decision Trees.
+- Overfitting and Underfitting.
 - Important Decision Tree hyperparameters.
-- How to implement a Decision Tree using Scikit-learn.
+- Practical implementation using Scikit-learn.
 
 ---
 
 ## 🧠 2. What is a Decision Tree?
 
-**A Decision Tree is a supervised Machine Learning algorithm that makes predictions by learning a sequence of decision rules from data.**
+A **Decision Tree** is a supervised Machine Learning algorithm used for both classification and regression problems.
 
-It looks similar to a flowchart.
+It makes predictions by asking a sequence of questions about the input features.
 
-It asks questions about input features and follows branches based on the answers until it reaches a final prediction.
+Each answer leads to another question or a final prediction.
 
-### 🌦️ Real-Life Example
+### 🌍 Real-Life Example
 
 Imagine deciding whether to play cricket.
 
-You may ask:
+| Condition | Decision |
+|---|---|
+| Is the weather sunny? | Check temperature |
+| Is the temperature comfortable? | Play cricket |
+| Is it raining? | Do not play |
 
-1. Is the weather sunny?
-2. Is the temperature comfortable?
-3. Is it raining?
+A Decision Tree learns similar decision rules from training data.
 
-Based on the answers, you decide whether to play.
+### 💡 Simple Definition
 
-A Decision Tree works similarly.
-
-### 📖 Definition
-
-A Decision Tree is a tree-shaped model in which:
-
-- Internal nodes represent feature tests.
-- Branches represent the outcomes of those tests.
-- Leaf nodes represent final predictions.
-
-### ⭐ Important Points
-
-- Decision Trees are supervised learning algorithms.
-- They can perform classification and regression.
-- They can learn nonlinear decision boundaries.
-- They are easy to visualize and interpret.
-- They do not require feature scaling for ordinary numerical features.
+A Decision Tree is a tree-like model that makes predictions by splitting data based on feature conditions.
 
 ---
 
 ## 🌳 3. Structure of a Decision Tree
 
-A Decision Tree contains five important components.
+A Decision Tree contains the following components:
 
-### 3.1 Root Node
-
-The **Root Node** is the first and topmost node of the tree.
-
-It represents the first feature or condition selected for splitting.
-
-### 3.2 Decision Node
-
-A Decision Node contains a condition or question that divides the data.
-
-Example:
-
-```text
-Is Temperature > 30?
-```
-
-### 3.3 Branch
-
-A Branch represents the outcome of a decision.
-
-Example:
-
-- Yes
-- No
-
-### 3.4 Leaf Node
-
-A Leaf Node is the final node that provides the prediction.
-
-### 3.5 Parent and Child Nodes
-
-- Parent Node: The node from which another node is created.
-- Child Node: The node created from a parent node.
+| Component | Meaning |
+|---|---|
+| Root Node | Starting point of the tree |
+| Decision Node | A node that checks a condition |
+| Branch | Connection between nodes |
+| Leaf Node | Final prediction |
+| Split | Dividing data into smaller groups |
+| Parent Node | Node that is divided |
+| Child Node | Node created after splitting |
 
 ### 📊 Decision Tree Structure
 
 ```text
                  Weather
                 (Root Node)
-                    |
-             Is it Sunny?
-               /       \
-             Yes        No
-             /           \
-        Humidity       Windy?
-       (Decision)       /   \
-        /    \         Yes   No
-      High   Low        |     |
-       |      |       Play   Play
-      No     Play
-      Play
-    (Leaf)  (Leaf)
+                /         \
+             Sunny        Rainy
+               |            |
+          Temperature    Play Cricket?
+           /      \         /     \
+        High     Normal   Yes      No
+         |         |       |        |
+        No        Yes     Yes       No
+       (Leaf)    (Leaf)  (Leaf)    (Leaf)
 ```
 
-### 🧠 Remember
+### 🔍 Understand the Nodes
 
-| Component | Meaning |
-|---|---|
-| Root Node | Starting point |
-| Decision Node | Asks a question |
-| Branch | Possible answer |
-| Leaf Node | Final prediction |
-| Parent Node | Previous node |
-| Child Node | Next node |
+- Root Node: Weather
+- Decision Node: Temperature
+- Branch: Sunny, Rainy, High, Normal
+- Leaf Node: Yes or No
+
+**Remember:** The root node is the starting point, and the leaf node contains the final prediction.
 
 ---
 
 ## ⚙️ 4. How Does a Decision Tree Work?
 
-A Decision Tree follows these steps:
+A Decision Tree works by repeatedly splitting the dataset into smaller groups.
+
+### Step-by-Step Process
 
 1. Start with the complete training dataset.
-2. Examine available features.
-3. Calculate the quality of possible splits.
-4. Select the best split according to the chosen criterion.
-5. Divide the dataset into child nodes.
-6. Repeat the process recursively.
+2. Examine the available features.
+3. Find a suitable feature and split condition.
+4. Divide the dataset into child groups.
+5. Measure how pure the resulting groups are.
+6. Repeat the process for each child group.
 7. Stop when a stopping condition is reached.
-8. Assign a prediction to each leaf node.
+8. Use the final leaf node to make predictions.
 
 ### 🔄 Workflow
 
@@ -150,418 +111,347 @@ A Decision Tree follows these steps:
        Select Best Feature
                 |
                 v
-          Split Data
+          Split Dataset
                 |
                 v
-        Create Child Nodes
+       Evaluate Child Nodes
                 |
                 v
-       Repeat Splitting
-                |
-                v
-         Stopping Rule
-                |
-                v
-          Leaf Nodes
-                |
-                v
-           Prediction
+       Further Splitting?
+          /          \
+        Yes           No
+         |             |
+    Repeat Split    Create Leaf
+                       |
+                       v
+                   Prediction
 ```
 
-### 🎯 Example: Play Cricket
+### 💡 Important Concept
 
-Suppose we have this dataset:
-
-| Weather | Temperature | Play Cricket |
-|---|---|---|
-| Sunny | Hot | No |
-| Sunny | Cool | Yes |
-| Rainy | Hot | No |
-| Rainy | Cool | Yes |
-| Cloudy | Cool | Yes |
-| Cloudy | Hot | No |
-
-A Decision Tree tries to find useful questions about Weather and Temperature to predict the target.
+The algorithm tries to create groups that contain similar target values.
 
 For example:
 
-```text
-        Temperature
-          /     \
-        Hot     Cool
-         |        |
-        No       Yes
-```
-
-This simplified example perfectly separates the displayed rows based on Temperature.
+- A pure classification group contains only one class.
+- A pure regression group contains identical target values.
 
 ---
 
-## 🧠 5. Types of Decision Trees
+## 🧩 5. Types of Decision Trees
 
-There are two common types based on the prediction task.
+There are two major types:
+
+| Type | Purpose | Example |
+|---|---|---|
+| Classification Tree | Predict categories | Spam / Not Spam |
+| Regression Tree | Predict numerical values | House Price |
 
 ### 5.1 Classification Tree
 
-A Classification Tree predicts a category or class.
+A Classification Tree predicts a class or category.
 
 Examples:
 
-- Spam or Not Spam.
-- Yes or No.
-- Apple or Orange.
-- Customer Churn or No Churn.
-
-Python class:
+- Yes / No
+- Pass / Fail
+- Spam / Not Spam
+- Cat / Dog
 
 ```python
-DecisionTreeClassifier()
+from sklearn.tree import DecisionTreeClassifier
+
+model = DecisionTreeClassifier()
 ```
 
 ### 5.2 Regression Tree
 
-A Regression Tree predicts a numerical value.
+A Regression Tree predicts a continuous numerical value.
 
 Examples:
 
-- House price.
-- Salary.
-- Sales amount.
-- Temperature.
-
-Python class:
+- House price
+- Salary
+- Temperature
+- Product demand
 
 ```python
-DecisionTreeRegressor()
+from sklearn.tree import DecisionTreeRegressor
+
+model = DecisionTreeRegressor()
 ```
 
-### 📊 Classification vs Regression
+### 🔍 Classification vs Regression
 
-| Classification Tree | Regression Tree |
-|---|---|
-| Predicts categories | Predicts numerical values |
-| Uses class-based impurity criteria | Uses numerical error criteria |
-| Example: Spam detection | Example: House price prediction |
-| `DecisionTreeClassifier` | `DecisionTreeRegressor` |
-
----
-
-## 📐 6. What is Entropy?
-
-**Entropy measures the impurity or uncertainty in a dataset.**
-
-In simple words:
-
-Entropy tells us how mixed the classes are in a node.
-
-- Entropy = 0 → Completely pure node.
-- Higher entropy → More uncertainty.
-- For binary classes, maximum entropy is 1 when both classes are equally represented.
-
-### 📐 Entropy Formula
-
-\[
-H(S)=-\sum_{i=1}^{c}p_i\log_2(p_i)
-\]
-
-Where:
-
-- H(S) = Entropy of the dataset.
-- c = Number of classes.
-- \(p_i\) = Proportion of class i.
-
-### 🔢 Example 1: Pure Dataset
-
-Suppose:
-
-- Yes = 10
-- No = 0
-
-\[
-p(Yes)=1
-\]
-
-\[
-p(No)=0
-\]
-
-\[
-H(S)=-(1\log_2 1+0\log_2 0)
-\]
-
-\[
-\boxed{H(S)=0}
-\]
-
-A pure node has zero entropy.
-
-### 🔢 Example 2: Mixed Dataset
-
-Suppose:
-
-- Yes = 5
-- No = 5
-
-\[
-p(Yes)=0.5
-\]
-
-\[
-p(No)=0.5
-\]
-
-\[
-H(S)=-[0.5\log_2(0.5)+0.5\log_2(0.5)]
-\]
-
-Since:
-
-\[
-\log_2(0.5)=-1
-\]
-
-\[
-H(S)=-[0.5(-1)+0.5(-1)]
-\]
-
-\[
-\boxed{H(S)=1}
-\]
-
-### 💡 Memory Trick
-
-- Pure data → Entropy = 0.
-- Equal binary classes → Entropy = 1.
-- More mixed data → More uncertainty.
-
-**Note:** In formulas, the term \(0\log_2(0)\) is treated as 0.
+| Feature | Classification Tree | Regression Tree |
+|---|---|---|
+| Output | Category | Number |
+| Example | Pass / Fail | Salary |
+| Common split criteria | Gini, Entropy | Squared error |
+| Leaf prediction | Class or class probabilities | Average target value |
+| Scikit-learn class | DecisionTreeClassifier | DecisionTreeRegressor |
 
 ---
 
-## 📊 7. What is Gini Impurity?
+## 📐 6. Important Mathematical Concepts
 
-**Gini Impurity measures the probability of incorrectly classifying a randomly selected sample if its class is assigned according to the node's class distribution.**
+Decision Trees select splits by measuring how well the split separates the data.
 
-### 📐 Gini Formula
+For classification, two popular impurity measures are:
 
-\[
-Gini(S)=1-\sum_{i=1}^{c}p_i^2
-\]
+1. Gini Impurity
+2. Entropy
 
-Where:
+Information Gain measures the reduction in entropy after a split.
 
-- c = Number of classes.
-- \(p_i\) = Proportion of class i.
+### 6.1 Gini Impurity
 
-### 🔢 Example 1: Pure Dataset
+Gini Impurity measures the probability of incorrectly classifying a randomly selected sample if its class is assigned according to the class distribution of the node.
 
-Suppose:
+**Formula:**
 
-- Yes = 10
-- No = 0
-
-\[
-p(Yes)=1,\quad p(No)=0
-\]
-
-\[
-Gini=1-(1^2+0^2)
-\]
-
-\[
-\boxed{Gini=0}
-\]
-
-### 🔢 Example 2: Mixed Dataset
-
-Suppose:
-
-- Yes = 5
-- No = 5
-
-\[
-p(Yes)=0.5,\quad p(No)=0.5
-\]
-
-\[
-Gini=1-(0.5^2+0.5^2)
-\]
-
-\[
-=1-(0.25+0.25)
-\]
-
-\[
-\boxed{Gini=0.5}
-\]
-
-### 📊 Entropy vs Gini Impurity
-
-| Entropy | Gini Impurity |
-|---|---|
-| Uses logarithms | Uses squared probabilities |
-| Formula: \(-\sum p_i\log_2 p_i\) | Formula: \(1-\sum p_i^2\) |
-| Pure node = 0 | Pure node = 0 |
-| Binary maximum = 1 | Binary maximum = 0.5 |
-| Can involve more computation | Often computationally simpler |
-
-### ⭐ Important
-
-Both are impurity measures used to evaluate classification splits.
-
-A lower impurity indicates a purer node.
-
----
-
-## 🎯 8. What is Information Gain?
-
-**Information Gain measures how much uncertainty is reduced after splitting a dataset using a feature.**
-
-A good split creates child nodes that are purer than the parent node.
-
-### 📐 Information Gain Formula
-
-\[
-IG=H(Parent)-H(Children)
-\]
-
-More precisely:
-
-\[
-IG=H(S)-\sum_{j=1}^{m}\frac{|S_j|}{|S|}H(S_j)
-\]
+$$
+Gini = 1 - \sum_{i=1}^{n} p_i^2
+$$
 
 Where:
 
-- H(S) = Parent entropy.
-- \(S_j\) = Child subset j.
-- \(|S_j|/|S|\) = Proportion of samples in that child.
-- m = Number of child nodes.
+- \(p_i\) = Proportion of samples belonging to class \(i\).
+- \(n\) = Number of classes.
 
-### 🔢 Manual Calculation
+**Example:**
 
-Suppose a parent node has:
+Suppose a node contains:
 
-- Yes = 5
-- No = 5
+- 5 Yes samples
+- 5 No samples
 
-Parent entropy:
+Then:
 
-\[
-H(Parent)=1
-\]
+$$
+p(Yes) = \frac{5}{10} = 0.5
+$$
 
-After splitting:
+$$
+p(No) = \frac{5}{10} = 0.5
+$$
 
-**Child 1:**
+$$
+Gini = 1 - (0.5^2 + 0.5^2)
+$$
 
-- Yes = 4
-- No = 1
+$$
+Gini = 1 - 0.5 = 0.5
+$$
 
-\[
-H(Child1)=
--[0.8\log_2(0.8)+0.2\log_2(0.2)]
-\]
+**Interpretation:**
 
-\[
-H(Child1)\approx0.722
-\]
+- Gini = 0 means the node is completely pure.
+- Higher Gini means more class mixing.
+- For binary classification, the maximum is 0.5.
 
-**Child 2:**
+### 6.2 Entropy
 
-- Yes = 1
-- No = 4
+Entropy measures the uncertainty or impurity in a dataset.
 
-\[
-H(Child2)\approx0.722
-\]
+**Formula:**
 
-Each child contains 5 samples.
+$$
+Entropy = -\sum_{i=1}^{n} p_i \log_2(p_i)
+$$
+
+Where:
+
+- \(p_i\) = Proportion of samples belonging to class \(i\).
+- \(\log_2\) = Logarithm with base 2.
+
+**Example:**
+
+Suppose a node contains 5 Yes and 5 No samples.
+
+$$
+Entropy = -[0.5\log_2(0.5) + 0.5\log_2(0.5)]
+$$
+
+$$
+Entropy = 1
+$$
+
+**Interpretation:**
+
+- Entropy = 0 means a completely pure node.
+- Higher entropy means greater uncertainty.
+- For binary classification, the maximum is 1.
+
+### 6.3 Information Gain
+
+Information Gain measures how much entropy decreases after splitting a parent node into child nodes.
+
+**Formula:**
+
+$$
+IG = Entropy(Parent) - Weighted\ Entropy(Children)
+$$
 
 Weighted child entropy:
 
-\[
-H(Children)=
-\frac{5}{10}(0.722)+\frac{5}{10}(0.722)
-\]
+$$
+Weighted\ Entropy =
+\sum_{j=1}^{k}
+\frac{N_j}{N}Entropy(Child_j)
+$$
 
-\[
-H(Children)=0.722
-\]
+Where:
 
-Information Gain:
+- \(N\) = Total samples in the parent.
+- \(N_j\) = Samples in child node \(j\).
+- \(k\) = Number of child nodes.
 
-\[
-IG=1-0.722
-\]
+**Interpretation:**
 
-\[
-\boxed{IG=0.278}
-\]
+- Higher Information Gain means a greater reduction in entropy.
+- A split with higher Information Gain is preferred when using this criterion.
 
-### 💡 Interpretation
-
-The split reduces entropy by approximately 0.278.
-
-**Higher Information Gain generally indicates a better split.**
+**Note:** Chapter 14 covers detailed manual calculations of Gini, Entropy and Information Gain.
 
 ---
 
-## 🧠 9. How Does a Decision Tree Select the Best Feature?
+## 🎯 7. How Does a Decision Tree Select the Best Feature?
 
-Suppose we have multiple features:
+A Decision Tree examines possible feature splits and selects one that improves the quality of the child nodes.
 
-- Weather.
-- Temperature.
-- Humidity.
-- Wind.
+### Classification
 
-The algorithm evaluates possible splits using a criterion such as:
+Common criteria:
 
-- Entropy and Information Gain.
-- Gini Impurity.
+- Gini Impurity
+- Entropy / Information Gain
 
-It then chooses the split that gives the best improvement according to the selected criterion.
+### Regression
 
-### 📊 Example
+Common criteria:
 
-| Feature | Information Gain |
-|---|---:|
-| Weather | 0.30 |
-| Temperature | 0.12 |
-| Humidity | 0.25 |
-| Wind | 0.08 |
+- Squared Error
+- Variance Reduction
 
-The highest Information Gain is:
+In a regression tree, a leaf generally predicts the mean target value of its training samples.
 
-\[
-\boxed{Weather=0.30}
-\]
+### Example
 
-Therefore, Weather is selected for this split.
+Suppose we want to predict whether a student passes an examination.
 
-**Important:** This is a simplified illustration. Actual tree-building depends on candidate thresholds, feature values, stopping rules, and the selected splitting criterion.
+Available features:
+
+- Study Hours
+- Attendance
+- Previous Marks
+
+The tree checks which feature and split condition create the best separation between Pass and Fail samples.
+
+It does not simply choose the first feature in the dataset.
 
 ---
 
-## ⚙️ 10. Important Decision Tree Hyperparameters
+## 🌱 8. Regression Tree: Basic Understanding
 
-Hyperparameters control how the tree grows.
+A Regression Tree predicts numerical values.
+
+Example:
+
+| Study Hours | Exam Score |
+|---:|---:|
+| 1 | 35 |
+| 2 | 45 |
+| 3 | 55 |
+| 4 | 65 |
+| 5 | 75 |
+
+The tree divides the study-hour values into groups.
+
+For example:
+
+```text
+          Study Hours <= 3
+             /       \
+           Yes        No
+            |          |
+        Predict 45  Predict 70
+```
+
+The predictions shown are group averages:
+
+- First group: (35 + 45 + 55) / 3 = 45
+- Second group: (65 + 75) / 2 = 70
+
+This is a simplified illustration of regression-tree leaf predictions.
+
+---
+
+## ⚖️ 9. Overfitting and Underfitting
+
+### Overfitting
+
+A Decision Tree overfits when it learns the training data too closely, including noise and unimportant patterns.
+
+Symptoms:
+
+- Very high training accuracy.
+- Much lower test accuracy.
+- Tree becomes unnecessarily deep.
+
+### Underfitting
+
+A Decision Tree underfits when it is too simple to learn important patterns.
+
+Symptoms:
+
+- Low training accuracy.
+- Low test accuracy.
+- Tree may have too few splits.
+
+### Comparison
+
+| Overfitting | Underfitting |
+|---|---|
+| Learns noise | Misses important patterns |
+| Tree may be too deep | Tree may be too shallow |
+| High training performance | Low training performance |
+| Poor generalization | Poor learning |
+
+### 💡 Solution
+
+Control tree complexity using:
+
+- `max_depth`
+- `min_samples_split`
+- `min_samples_leaf`
+- `max_leaf_nodes`
+- `ccp_alpha`
+
+---
+
+## 🎛️ 10. Important Decision Tree Hyperparameters
+
+Hyperparameters control how the Decision Tree is built.
 
 | Hyperparameter | Meaning |
 |---|---|
-| `criterion` | Measures split quality. |
-| `max_depth` | Maximum tree depth. |
-| `min_samples_split` | Minimum samples needed to split a node. |
-| `min_samples_leaf` | Minimum samples required in a leaf. |
-| `max_features` | Number of features considered when looking for the best split. |
-| `max_leaf_nodes` | Maximum number of leaf nodes. |
-| `random_state` | Controls randomness where applicable. |
+| `criterion` | Measures split quality |
+| `splitter` | Strategy for selecting a split |
+| `max_depth` | Maximum tree depth |
+| `min_samples_split` | Minimum samples needed to split a node |
+| `min_samples_leaf` | Minimum samples required in a leaf |
+| `max_features` | Maximum features considered for a split |
+| `max_leaf_nodes` | Maximum number of leaf nodes |
+| `random_state` | Controls reproducibility |
+| `ccp_alpha` | Controls cost-complexity pruning |
 
 ### Example
 
 ```python
-DecisionTreeClassifier(
+from sklearn.tree import DecisionTreeClassifier
+
+model = DecisionTreeClassifier(
     criterion="gini",
     max_depth=3,
     min_samples_split=2,
@@ -570,161 +460,133 @@ DecisionTreeClassifier(
 )
 ```
 
-### 📖 Important Parameters
+### Important Parameters Explained
 
-**max_depth**
+**1. max_depth**
 
-Controls how many levels the tree can grow.
+Controls the maximum depth of the tree.
 
-- Smaller depth → Simpler tree.
-- Larger depth → More complex tree.
+- Small depth: simpler tree.
+- Large depth: more complex tree.
 
-**min_samples_split**
+**2. min_samples_split**
 
-Controls the minimum number of samples needed to split an internal node.
+Controls the minimum number of samples required before a node can split.
 
-**min_samples_leaf**
+**3. min_samples_leaf**
 
-Controls the minimum number of samples allowed in a leaf.
+Controls the minimum number of samples allowed in each leaf.
 
-**criterion**
+**4. criterion**
 
-For Scikit-learn classification trees, common criteria include:
+For classification, common choices are `gini` and `entropy`.
 
-- `"gini"`
-- `"entropy"`
-- `"log_loss"`
+For regression, common choices include `squared_error`, `absolute_error`, `friedman_mse` and `poisson`, subject to the estimator's requirements.
 
-For regression trees, common criteria include:
+**5. ccp_alpha**
 
-- `"squared_error"`
-- `"friedman_mse"`
-- `"absolute_error"`
-- `"poisson"`
+Controls cost-complexity pruning. Larger values generally produce smaller trees.
 
 ---
 
-## ⚠️ 11. Overfitting and Underfitting in Decision Trees
+## ✂️ 11. What is Pruning?
 
-### 11.1 Overfitting
+Pruning means reducing unnecessary branches from a Decision Tree.
 
-Overfitting happens when a Decision Tree learns the training data too closely, including noise.
+It helps reduce complexity and may improve generalization.
 
-Symptoms:
+Two broad approaches:
 
-- Very high training accuracy.
-- Much lower test accuracy.
-- Tree becomes unnecessarily complex.
-
-Example:
-
-```python
-DecisionTreeClassifier(
-    max_depth=None,
-    random_state=42
-)
-```
-
-An unrestricted tree can grow very deep.
-
-### 11.2 Underfitting
-
-Underfitting happens when a tree is too simple to learn important patterns.
-
-Symptoms:
-
-- Low training accuracy.
-- Low test accuracy.
-- Important patterns are missed.
-
-Example:
-
-```python
-DecisionTreeClassifier(
-    max_depth=1,
-    random_state=42
-)
-```
-
-### 📊 Comparison
-
-| Overfitting | Underfitting |
+| Type | Meaning |
 |---|---|
-| Tree too complex | Tree too simple |
-| Memorizes training patterns | Misses important patterns |
-| High variance | High bias |
-| Poor generalization | Poor learning |
+| Pre-pruning | Stop the tree from growing too much |
+| Post-pruning | Grow a tree and then remove unnecessary branches |
 
-### 🛠️ How to Control Overfitting
+Examples:
 
-- Set `max_depth`.
-- Increase `min_samples_split`.
-- Increase `min_samples_leaf`.
-- Set `max_leaf_nodes`.
-- Use pruning.
-- Evaluate using cross-validation.
+- Pre-pruning: `max_depth`, `min_samples_leaf`
+- Post-pruning: `ccp_alpha` in Scikit-learn
 
 ---
 
-## ✂️ 12. What is Pruning?
+## 📈 12. Decision Boundaries
 
-**Pruning is the process of reducing unnecessary branches in a Decision Tree to improve generalization.**
+A Decision Tree can learn non-linear decision boundaries.
 
-Two common approaches:
+Unlike a simple linear model, it can divide the feature space into multiple regions using feature thresholds.
 
-### 12.1 Pre-Pruning
+For example:
 
-Stop the tree from growing too much.
+```text
+Feature 2
+   |
+   |       Class B
+   |  -------------
+   |  Class A
+   |  -------------
+   |       Class B
+   |
+   +---------------- Feature 1
+```
 
-Parameters:
-
-- `max_depth`
-- `min_samples_split`
-- `min_samples_leaf`
-- `max_leaf_nodes`
-
-### 12.2 Post-Pruning
-
-First grow a larger tree and then remove branches that do not improve the model enough.
-
-In Scikit-learn, cost-complexity pruning uses `ccp_alpha`.
-
-### 📐 Cost-Complexity Idea
-
-\[
-R_\alpha(T)=R(T)+\alpha|T|
-\]
-
-Where:
-
-- \(R(T)\) = Tree error or impurity-based cost.
-- \(|T|\) = Number of terminal nodes.
-- \(\alpha\) = Complexity penalty.
-
-Larger alpha penalizes larger trees more strongly.
+The actual decision regions depend on the dataset and the learned splits.
 
 ---
 
-## 💻 13. Decision Tree Implementation Using Scikit-learn
+## 🆚 13. Gini vs Entropy
 
-Let's build a Decision Tree Classifier using the Iris dataset.
+| Gini Impurity | Entropy |
+|---|---|
+| Measures impurity | Measures uncertainty |
+| Formula uses squared probabilities | Formula uses logarithms |
+| Often computationally simpler | Involves logarithmic calculations |
+| Minimum value is 0 | Minimum value is 0 |
+| Maximum for binary classes is 0.5 | Maximum for binary classes is 1 |
+
+**Remember:** Both are widely used. Neither is universally better. They often produce similar trees.
+
+---
+
+## ⭐ 14. Advantages of Decision Trees
+
+1. Easy to understand and visualize.
+2. Can handle classification and regression.
+3. Can learn non-linear relationships.
+4. Does not require feature scaling.
+5. Supports numerical and categorical concepts, although Scikit-learn's standard tree estimators require numerical input features.
+6. Requires relatively little data preprocessing.
+7. Can provide feature importance estimates.
+
+## ⚠️ 15. Disadvantages of Decision Trees
+
+1. Can easily overfit.
+2. Small changes in training data can create a different tree.
+3. Greedy splitting does not guarantee a globally optimal tree.
+4. Large trees can become difficult to interpret.
+5. Impurity-based feature importance can favor high-cardinality features.
+6. A single tree may perform worse than ensemble methods such as Random Forest.
+
+---
+
+## 🧪 16. Practical Implementation – Classification Tree
+
+We will use the Iris dataset from Scikit-learn.
 
 ### Step 1: Import Libraries
 
 ```python
-import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import DecisionTreeClassifier, plot_tree, export_text
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
     confusion_matrix
 )
-from sklearn.tree import plot_tree
+
+import matplotlib.pyplot as plt
 ```
 
 ### Step 2: Load Dataset
@@ -735,15 +597,9 @@ iris = load_iris()
 X = iris.data
 y = iris.target
 
-print("Dataset Shape:", X.shape)
+print("Features:", iris.feature_names)
 print("Classes:", iris.target_names)
-```
-
-Expected output:
-
-```text
-Dataset Shape: (150, 4)
-Classes: ['setosa' 'versicolor' 'virginica']
+print("Dataset Shape:", X.shape)
 ```
 
 ### Step 3: Split Dataset
@@ -756,16 +612,6 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42,
     stratify=y
 )
-
-print("Training Shape:", X_train.shape)
-print("Testing Shape:", X_test.shape)
-```
-
-Expected output:
-
-```text
-Training Shape: (120, 4)
-Testing Shape: (30, 4)
 ```
 
 ### Step 4: Create Model
@@ -790,31 +636,30 @@ model.fit(X_train, y_train)
 y_pred = model.predict(X_test)
 
 print("Predictions:", y_pred)
-print("Actual:", y_test)
 ```
 
 ### Step 7: Evaluate Model
 
 ```python
-accuracy = accuracy_score(y_test, y_pred)
-
-print("Accuracy:", accuracy)
-
-print("\nClassification Report:")
-print(classification_report(
-    y_test,
-    y_pred,
-    target_names=iris.target_names
-))
+print("Accuracy:", accuracy_score(y_test, y_pred))
 
 print("\nConfusion Matrix:")
 print(confusion_matrix(y_test, y_pred))
+
+print("\nClassification Report:")
+print(
+    classification_report(
+        y_test,
+        y_pred,
+        target_names=iris.target_names
+    )
+)
 ```
 
-### Step 8: Visualize the Tree
+### Step 8: Visualize the Decision Tree
 
 ```python
-plt.figure(figsize=(16, 9))
+plt.figure(figsize=(18, 10))
 
 plot_tree(
     model,
@@ -824,281 +669,307 @@ plot_tree(
     rounded=True
 )
 
-plt.title("Decision Tree Visualization")
+plt.title("Decision Tree Classifier")
 plt.show()
 ```
 
-### 🔍 What Will You See?
+### Step 9: Display Tree Rules
 
-The visualization displays:
+```python
+rules = export_text(
+    model,
+    feature_names=iris.feature_names
+)
 
-- Feature conditions.
-- Gini impurity.
-- Number of samples.
-- Class distribution.
-- Predicted class at each node.
+print(rules)
+```
 
-**Important:** Exact tree structure and metrics can vary with settings and dataset splits.
+**Expected Output:** The model prints its predictions, evaluation metrics and learned decision rules. The accuracy depends on the data split and model settings.
 
 ---
 
-## 🧪 14. Decision Tree Regression – Basic Example
-
-Decision Tree Regression predicts numerical values.
+## 📊 17. Practical Implementation – Regression Tree
 
 ```python
+from sklearn.datasets import make_regression
+from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.metrics import mean_squared_error, r2_score
 
-# Sample data
-X = np.array([
-    [1],
-    [2],
-    [3],
-    [4],
-    [5],
-    [6]
-])
-
-y = np.array([10, 20, 30, 40, 50, 60])
-
-# Create model
-reg_model = DecisionTreeRegressor(
-    max_depth=2,
+# Create sample regression data
+X, y = make_regression(
+    n_samples=100,
+    n_features=2,
+    noise=10,
     random_state=42
 )
 
-# Train
-reg_model.fit(X, y)
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Create model
+model = DecisionTreeRegressor(
+    max_depth=3,
+    random_state=42
+)
+
+# Train model
+model.fit(X_train, y_train)
 
 # Predict
-predictions = reg_model.predict([[3.5]])
+y_pred = model.predict(X_test)
 
-print("Prediction:", predictions)
+# Evaluate
+print("MSE:", mean_squared_error(y_test, y_pred))
+print("R2 Score:", r2_score(y_test, y_pred))
 ```
 
-### 📖 Explanation
+**Remember:**
 
-The model learns numerical relationships by dividing the feature space into regions.
-
-Each leaf predicts a numerical value, commonly based on the average target value of training samples in that leaf when using the default squared-error criterion.
-
-**Note:** A Decision Tree Regression prediction is piecewise constant. It does not automatically interpolate smoothly between training values.
+- Classification: predicts a category.
+- Regression: predicts a numerical value.
 
 ---
 
-## 📊 15. Decision Tree vs KNN
+## 🔍 18. Feature Importance
 
-| Decision Tree | KNN |
+A Decision Tree can estimate how useful each feature was in reducing impurity across the tree.
+
+```python
+importance = model.feature_importances_
+
+print(importance)
+```
+
+For a classification model, you can inspect:
+
+```python
+for name, score in zip(iris.feature_names, model.feature_importances_):
+    print(name, ":", score)
+```
+
+**Important:** Impurity-based feature importance does not prove causation and may be biased toward high-cardinality features. Permutation importance is another useful approach.
+
+---
+
+## ❌ 19. Common Mistakes
+
+| Mistake | Correct Understanding |
 |---|---|
-| Learns decision rules | Uses nearest training examples |
-| Builds a tree | Stores training data |
-| Usually fast prediction | Prediction can be slower |
-| Scaling usually not required | Scaling is important |
-| Uses feature-based splits | Uses distance calculations |
-| Can be interpreted as rules | Can be explained through neighbors |
+| Trees always need scaling | Standard Decision Trees do not require feature scaling |
+| Deep trees are always better | Deep trees may overfit |
+| Gini and Entropy are identical | They are different impurity measures |
+| Decision Trees only do classification | They support regression too |
+| Training accuracy is enough | Evaluate on unseen data |
+| Feature importance proves cause | Importance is not causation |
+| Every dataset should use accuracy | Consider precision, recall and F1 for imbalanced data |
 
 ---
 
-## ⚡ 16. Advantages of Decision Trees
-
-1. Easy to understand.
-2. Easy to visualize.
-3. Supports classification and regression.
-4. Can learn nonlinear relationships.
-5. Does not require feature scaling.
-6. Can handle numerical and encoded categorical features.
-7. Provides feature importance estimates.
-
-## ⚠️ 17. Disadvantages of Decision Trees
-
-1. Can overfit easily.
-2. Small data changes can create a different tree.
-3. Deep trees can become difficult to interpret.
-4. A single tree may not generalize as well as an ensemble.
-5. Greedy split selection does not guarantee a globally optimal tree.
-
----
-
-## ⚠️ 18. Common Mistakes
-
-| Mistake | Correct Approach |
-|---|---|
-| Growing an unrestricted tree | Control depth and leaf sizes. |
-| Ignoring overfitting | Compare training and test performance. |
-| Assuming scaling is mandatory | Ordinary Decision Trees do not require feature scaling. |
-| Choosing a criterion without understanding it | Learn Gini, Entropy and Information Gain. |
-| Using test data repeatedly for tuning | Use validation or cross-validation. |
-| Confusing classification and regression | Select the correct estimator. |
-| Treating feature importance as causation | Interpret feature importance carefully. |
-
----
-
-## 🎤 19. Interview Questions and Answers
+## 🎤 20. Interview Questions and Answers
 
 **Q1. What is a Decision Tree?**
 
 A supervised Machine Learning algorithm that makes predictions using feature-based decision rules.
 
-**Q2. What is a Root Node?**
+**Q2. What are the types of Decision Trees?**
 
-The first node of a Decision Tree.
+Classification Trees and Regression Trees.
 
-**Q3. What is a Leaf Node?**
+**Q3. What is a Root Node?**
+
+The starting node of a Decision Tree.
+
+**Q4. What is a Leaf Node?**
 
 The final node that provides the prediction.
 
-**Q4. What is Entropy?**
-
-A measure of uncertainty or impurity in a classification node.
-
 **Q5. What is Gini Impurity?**
 
-A measure of the probability of incorrect classification based on a node's class distribution.
+A measure of class impurity in a node.
 
-**Q6. What is Information Gain?**
+**Q6. What is Entropy?**
 
-The reduction in entropy after splitting a dataset.
+A measure of uncertainty or impurity in a dataset.
 
-**Q7. What is the difference between Entropy and Gini?**
+**Q7. What is Information Gain?**
 
-Entropy uses logarithms, while Gini uses squared class probabilities.
+The reduction in entropy after splitting a node.
 
-**Q8. What is Pruning?**
+**Q8. What is pruning?**
 
-Removing unnecessary branches to reduce complexity and improve generalization.
+Removing unnecessary branches to reduce tree complexity.
 
-**Q9. What is Overfitting in a Decision Tree?**
+**Q9. Does a Decision Tree require feature scaling?**
 
-When the tree learns training data too closely and performs poorly on unseen data.
+Usually no. Tree splits depend on feature thresholds rather than distance calculations.
 
-**Q10. Does a Decision Tree require feature scaling?**
+**Q10. What is the main disadvantage of a Decision Tree?**
 
-Ordinary Decision Tree implementations generally do not require feature scaling.
+It can overfit and may be unstable when training data changes.
 
-**Q11. Can Decision Trees perform regression?**
+**Q11. What is `max_depth`?**
 
-Yes. DecisionTreeRegressor predicts numerical values.
+The maximum allowed depth of the tree.
 
-**Q12. What is Information Gain used for?**
+**Q12. What is the difference between classification and regression trees?**
 
-It helps evaluate how useful a feature split is in reducing uncertainty.
+Classification predicts categories; regression predicts numerical values.
 
 ---
 
-## ✍️ 20. Practice Questions
+## 🏋️ 21. Practice Questions
 
 ### Beginner Level
 
 1. Define Decision Tree.
-2. What is a Root Node?
-3. What is a Leaf Node?
-4. Explain Branch and Decision Node.
-5. What are Classification Trees?
+2. Explain Root Node and Leaf Node.
+3. What is a Branch?
+4. Explain Classification Tree.
+5. Explain Regression Tree.
 
 ### Intermediate Level
 
-6. Calculate Entropy for a dataset containing 5 Yes and 5 No.
-7. Calculate Gini Impurity for 4 Yes and 6 No.
-8. What is Information Gain?
-9. Explain Overfitting and Underfitting.
-10. Explain Pre-Pruning and Post-Pruning.
+6. What is Gini Impurity?
+7. What is Entropy?
+8. Explain Information Gain.
+9. What is Overfitting?
+10. What is Pruning?
 
-### Advanced Level
+### Practical Level
 
-11. Why does a Decision Tree not usually need feature scaling?
-12. Compare Entropy and Gini.
-13. How does a Decision Tree choose the best split?
-14. Explain cost-complexity pruning.
-15. Why can small changes in data produce a different tree?
-
----
-
-## 🚀 21. Mini Project: Iris Classification Using Decision Tree
-
-### 🎯 Project Goal
-
-Build a Decision Tree model to predict Iris flower species.
-
-### Requirements
-
-- Load the Iris dataset.
-- Explore the data using Pandas.
-- Separate features and target.
-- Perform train-test split.
-- Train DecisionTreeClassifier.
-- Compare Gini and Entropy.
-- Evaluate using Accuracy, Precision, Recall and F1-score.
-- Visualize the tree.
-- Experiment with different `max_depth` values.
-
-### Expected Learning Outcome
-
-You should be able to explain how a Decision Tree learns rules, chooses splits, and predicts a class.
+11. Load the Iris dataset.
+12. Train a DecisionTreeClassifier.
+13. Change `max_depth` from 2 to 5.
+14. Compare training and testing accuracy.
+15. Visualize the tree using `plot_tree()`.
 
 ---
 
-## 🔁 22. Quick Revision Cheat Sheet
+## 🚀 22. Mini Project – Student Pass Prediction
+
+### Objective
+
+Predict whether a student passes or fails based on study hours and attendance.
+
+### Dataset
+
+| Study Hours | Attendance | Result |
+|---:|---:|---|
+| 1 | 40 | Fail |
+| 2 | 50 | Fail |
+| 3 | 60 | Pass |
+| 4 | 70 | Pass |
+| 5 | 80 | Pass |
+| 1 | 45 | Fail |
+| 4 | 85 | Pass |
+| 2 | 55 | Fail |
+
+### Tasks
+
+1. Create a Pandas DataFrame.
+2. Separate features and target.
+3. Split training and testing data.
+4. Create a DecisionTreeClassifier.
+5. Train the model.
+6. Predict student results.
+7. Evaluate the model.
+8. Visualize the Decision Tree.
+
+---
+
+## ⚡ 23. Quick Revision
 
 | Concept | Remember |
 |---|---|
-| Decision Tree | Rule-based tree model |
-| Root Node | First node |
-| Decision Node | Question or condition |
-| Branch | Outcome |
+| Decision Tree | Tree-like prediction model |
+| Root Node | Starting point |
+| Decision Node | Checks a condition |
+| Branch | Connection or outcome |
 | Leaf Node | Final prediction |
 | Classification | Predicts categories |
 | Regression | Predicts numbers |
+| Gini | Measures class impurity |
 | Entropy | Measures uncertainty |
-| Gini | Measures impurity |
 | Information Gain | Reduction in entropy |
 | Pruning | Removes unnecessary branches |
-| Overfitting | Tree too complex |
-| Underfitting | Tree too simple |
-| `max_depth` | Limits tree depth |
-| `criterion` | Measures split quality |
-
-### 💡 Memory Tricks
-
-- **Root = Start.**
-- **Decision = Question.**
-- **Branch = Answer.**
-- **Leaf = Prediction.**
-- **Entropy = Uncertainty.**
-- **Gini = Impurity.**
-- **Information Gain = Uncertainty Reduction.**
-- **Pruning = Remove unnecessary branches.**
-
-### 🧠 One-Line Definition
-
-**A Decision Tree is a supervised Machine Learning algorithm that learns decision rules from data and uses them to predict categories or numerical values.**
+| Overfitting | Learns noise |
+| Underfitting | Misses patterns |
+| max_depth | Controls tree depth |
 
 ---
 
-## 📚 23. Official Learning Resources
+## 🧠 24. Memory Tricks
 
-1. [Scikit-learn – Decision Trees](https://scikit-learn.org/stable/modules/tree.html)
-2. [DecisionTreeClassifier Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
-3. [DecisionTreeRegressor Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html)
+- 🌳 Root = Start.
+- ❓ Decision Node = Question.
+- 🌿 Branch = Answer.
+- 🍃 Leaf = Final Prediction.
+- 📉 Gini = Impurity.
+- 🎲 Entropy = Uncertainty.
+- 📈 Information Gain = Entropy Reduction.
+- ✂️ Pruning = Remove Extra Branches.
+- 📏 max_depth = Tree Height.
+- 🏷️ Classification = Category.
+- 🔢 Regression = Number.
+
+### One-Line Formula Revision
+
+$$
+Gini = 1 - \sum p_i^2
+$$
+
+$$
+Entropy = -\sum p_i\log_2(p_i)
+$$
+
+$$
+Information\ Gain = Parent\ Entropy - Weighted\ Child\ Entropy
+$$
 
 ---
 
-## ✅ 24. Self-Assessment
+## 🔗 25. Official Learning Resources
 
-Before moving to the next chapter, check whether you can:
+- [Scikit-learn Decision Trees](https://scikit-learn.org/stable/modules/tree.html)
+- [DecisionTreeClassifier Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
+- [DecisionTreeRegressor Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html)
+- [plot_tree Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.tree.plot_tree.html)
 
-- [ ] Explain Decision Tree in your own words.
-- [ ] Identify Root, Decision, Branch and Leaf nodes.
-- [ ] Explain Classification and Regression Trees.
-- [ ] Calculate Entropy manually.
-- [ ] Calculate Gini Impurity manually.
-- [ ] Calculate Information Gain.
-- [ ] Explain Overfitting and Underfitting.
-- [ ] Explain Pre-Pruning and Post-Pruning.
-- [ ] Build and visualize a Decision Tree using Scikit-learn.
+---
 
-### 🎯 Chapter 13 Completed!
+## ✅ 26. Self-Assessment Checklist
+
+- [ ] I understand Decision Tree.
+- [ ] I can identify Root, Decision and Leaf Nodes.
+- [ ] I understand Classification and Regression Trees.
+- [ ] I understand Gini Impurity.
+- [ ] I understand Entropy.
+- [ ] I understand Information Gain.
+- [ ] I understand Overfitting and Underfitting.
+- [ ] I know important hyperparameters.
+- [ ] I understand Pruning.
+- [ ] I can implement a Decision Tree using Scikit-learn.
+- [ ] I can visualize a Decision Tree.
+
+---
+
+## 🎯 Final Chapter Summary
+
+A Decision Tree is a supervised Machine Learning algorithm that makes predictions using a sequence of feature-based conditions.
+
+It supports both classification and regression.
+
+For classification, it commonly uses Gini Impurity or Entropy to evaluate splits. Information Gain measures the reduction in entropy.
+
+For regression, it commonly uses squared-error-based criteria.
 
 **Next Chapter: Chapter 14 – Decision Tree: Mathematical Calculations and Implementation**
 
-Do not move to the next chapter until you understand the concepts and calculations in this chapter.
+In the next chapter, we will practice Gini calculations, Entropy calculations, Information Gain, weighted impurity and complete Decision Tree implementation step by step.
+
