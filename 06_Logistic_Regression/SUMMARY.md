@@ -1,31 +1,33 @@
 # 📘 Chapter 06 – Logistic Regression
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Machine_Learning-Chapter_06-blue?style=for-the-badge&logo=scikitlearn" />
+  <img src="https://img.shields.io/badge/Machine_Learning-Chapter_06-blue?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Level-Beginner-success?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Revision-Easy_Memory-orange?style=for-the-badge" />
 </p>
 
 > 🎯 **Learning Goal:** Understand Logistic Regression through simple definitions, real-life examples, formulas, memory tricks, Python methods and interview questions.
 
+---
+
 ## 🧭 Interactive Table of Contents
 
-| Icon | Topic | Jump |
+| Icon | Topic | Navigation |
 |---|---|---|
-| 🧠 | Basic Concepts | [Go to Section 1](#1--basic-concepts) |
-| ⚖️ | Linear vs Logistic Regression | [Go to Section 2](#2--linear-vs-logistic-regression) |
-| 🔄 | Working Process | [Go to Section 3](#3--working-process) |
-| 📐 | Linear Score Equation | [Go to Section 4](#4--linear-score-equation) |
-| 📈 | Sigmoid Function | [Go to Section 5](#5--sigmoid-function) |
-| 🚦 | Decision Threshold | [Go to Section 6](#6--decision-threshold) |
-| 🔢 | Odds and Log-Odds | [Go to Section 7](#7--odds-and-log-odds) |
-| 📉 | Log Loss | [Go to Section 8](#8--cost-function-log-loss) |
-| 📊 | Evaluation Metrics | [Go to Section 9](#9--evaluation-metrics) |
-| 🐍 | Python Methods | [Go to Section 10](#10--python-methods) |
-| ⚡ | Advantages & Disadvantages | [Go to Section 11](#11--advantages-and-disadvantages) |
-| 🎤 | Interview Questions | [Go to Section 12](#12--interview-questions) |
-| ⭐ | Final Revision | [Go to Section 13](#13--final-revision) |
-| 📝 | Memory Quiz | [Go to Section 14](#14--test-your-memory) |
+| 🧠 | Basic Concepts | [Section 1](#1--basic-concepts) |
+| ⚖️ | Linear vs Logistic Regression | [Section 2](#2--linear-vs-logistic-regression) |
+| 🔄 | Working Process | [Section 3](#3--working-process) |
+| 📐 | Linear Score Equation | [Section 4](#4--linear-score-equation) |
+| 📈 | Sigmoid Function | [Section 5](#5--sigmoid-function) |
+| 🚦 | Decision Threshold | [Section 6](#6--decision-threshold) |
+| 🔢 | Odds and Log-Odds | [Section 7](#7--odds-and-log-odds) |
+| 📉 | Log Loss | [Section 8](#8--cost-function--log-loss) |
+| 📊 | Evaluation Metrics | [Section 9](#9--evaluation-metrics) |
+| 🐍 | Python Methods | [Section 10](#10--python-methods) |
+| ⚡ | Advantages and Disadvantages | [Section 11](#11--advantages-and-disadvantages) |
+| 🎤 | Interview Questions | [Section 12](#12--interview-questions) |
+| ⭐ | Final Revision | [Section 13](#13--final-revision) |
+| 📝 | Memory Quiz | [Section 14](#14--test-your-memory) |
 
 ---
 
@@ -43,6 +45,8 @@
 | Probability | Chance of an event | 80% chance | Chance |
 | Binary Classification | Two possible classes | Yes / No | Binary = Two |
 
+💡 **Remember:** Classification = Category. Regression = Number.
+
 ## 2. ⚖️ Linear vs Logistic Regression
 
 | Point | Linear Regression | Logistic Regression | 💡 Trick |
@@ -53,7 +57,10 @@
 | Range | Any real number | Probability between 0 and 1 | Unlimited vs Limited |
 | Task | Regression | Classification | Quantity vs Category |
 
-> ⭐ **Remember:** Linear = How much? Logistic = Which class?
+⭐ **Memory Trick:**
+
+- Linear Regression = How much?
+- Logistic Regression = Which class?
 
 ## 3. 🔄 Working Process
 
@@ -66,15 +73,17 @@
 | 5️⃣ | Threshold | Compare with 0.5 | Make decision |
 | 6️⃣ | Final Class | Pass = 1 | Give answer |
 
-**🔥 Ultimate Working Trick**
+### 🔥 Ultimate Working Trick
 
-`INPUT → SCORE → SIGMOID → PROBABILITY → THRESHOLD → OUTPUT`
+**INPUT → SCORE → SIGMOID → PROBABILITY → THRESHOLD → OUTPUT**
 
 ## 4. 📐 Linear Score Equation
 
-\[
+### Formula
+
+$$
 z=b_0+b_1X_1+b_2X_2+\cdots+b_nX_n
-\]
+$$
 
 | Symbol | Meaning | Beginner Explanation | 💡 Trick |
 |---|---|---|---|
@@ -83,17 +92,19 @@ z=b_0+b_1X_1+b_2X_2+\cdots+b_nX_n
 | b₁, b₂ | Coefficients | Feature weights | Importance |
 | X₁, X₂ | Features | Input values | X = Input |
 
-> ⚠️ **Important:** Linear score is not probability.
+⚠️ **Important:** Linear score is NOT probability.
 
 ## 5. 📈 Sigmoid Function
 
 **Definition:** Sigmoid converts a real-valued score into a probability between 0 and 1.
 
-\[
-\sigma(z)=\frac{1}{1+e^{-z}}
-\]
+### ⭐ Formula
 
-| Symbol | Meaning | 💡 Trick |
+$$
+\sigma(z)=\frac{1}{1+e^{-z}}
+$$
+
+| Symbol | Meaning | 💡 Memory Trick |
 |---|---|---|
 | σ | Sigmoid function | Probability converter |
 | z | Linear score | Input score |
@@ -112,20 +123,34 @@ z=b_0+b_1X_1+b_2X_2+\cdots+b_nX_n
 | 2 | 0.881 | 88.1% | High |
 | 3 | 0.953 | 95.3% | Very high |
 
-**🧠 Memory Trick**
+### 🧠 Memory Trick
 
 - 🔻 Negative → Near 0
 - ⚖️ Zero → 0.5
 - 🔺 Positive → Near 1
 
 <details>
-<summary>💡 Click to understand Sigmoid easily</summary>
+<summary>💡 Click to understand Sigmoid with an example</summary>
 
-Imagine a student has a calculated score of z = 2.
+Suppose the model calculates:
 
-The Sigmoid function converts it into approximately 0.881.
+$$
+z=2
+$$
 
-This means the model estimates an 88.1% probability for Class 1.
+Apply the Sigmoid formula:
+
+$$
+\sigma(2)=\frac{1}{1+e^{-2}}
+$$
+
+$$
+\sigma(2)\approx0.881
+$$
+
+Final probability = **88.1%**
+
+If the threshold is 0.5, the predicted class is 1.
 
 </details>
 
@@ -133,7 +158,9 @@ This means the model estimates an 88.1% probability for Class 1.
 
 **Definition:** Threshold is the cutoff value used to decide the final class from a probability.
 
-Default threshold = **0.5**
+**Default threshold = 0.5**
+
+### Decision Table
 
 | Probability | Comparison | Output | Meaning |
 |---:|---|---|---|
@@ -143,14 +170,21 @@ Default threshold = **0.5**
 | 0.70 | Above 0.5 | Class 1 | Yes |
 | 0.90 | Above 0.5 | Class 1 | Yes |
 
-| Term | Meaning | 🧠 Trick |
+### Important Terms
+
+| Term | Beginner Meaning | 🧠 Trick |
 |---|---|---|
 | Threshold | Decision cutoff | Decision line |
 | Class 0 | Negative | No |
 | Class 1 | Positive | Yes |
-| Default threshold | 0.5 | Halfway point |
+| Default Threshold | 0.5 | Halfway point |
 
-> ⭐ **Remember:** Probability ≥ 0.5 → Class 1. Probability < 0.5 → Class 0.
+⭐ **Remember:**
+
+- Probability ≥ 0.5 → Class 1.
+- Probability < 0.5 → Class 0.
+
+The threshold can be changed depending on the problem.
 
 ## 7. 🔢 Odds and Log-Odds
 
@@ -162,11 +196,21 @@ Default threshold = **0.5**
 
 ### Example
 
-Given probability = 0.8
+Given:
 
-\[
-Odds=\frac{0.8}{1-0.8}=4
-\]
+$$
+p=0.8
+$$
+
+Calculate Odds:
+
+$$
+Odds=\frac{0.8}{1-0.8}
+$$
+
+$$
+Odds=\frac{0.8}{0.2}=4
+$$
 
 | Value | Meaning |
 |---|---|
@@ -174,7 +218,13 @@ Odds=\frac{0.8}{1-0.8}=4
 | Odds | 4:1 |
 | Interpretation | Event is four times as likely as non-event |
 
-> 🧠 **Trick:** Probability = Chance, Odds = Comparison, Log-Odds = Log of comparison.
+🧠 **Memory Trick:**
+
+- Probability = Chance.
+- Odds = Comparison.
+- Log-Odds = Log of comparison.
+
+⭐ Logistic Regression models Log-Odds as a linear function of input features.
 
 ## 8. 📉 Cost Function – Log Loss
 
@@ -186,14 +236,17 @@ Odds=\frac{0.8}{1-0.8}=4
 | High Log Loss | Poor probability predictions | Large error |
 | Model Training | Tries to minimize loss | Reduce mistakes |
 
-**Formula:**
+### Formula
 
-\[
+$$
 J=-\frac{1}{n}\sum_{i=1}^{n}
 [y_i\log(p_i)+(1-y_i)\log(1-p_i)]
-\]
+$$
 
-> 💡 Correct and confident prediction = Small loss. Wrong and confident prediction = Large loss.
+💡 **Remember:**
+
+- Correct and confident prediction = Small loss.
+- Wrong and confident prediction = Large loss.
 
 ## 9. 📊 Evaluation Metrics
 
@@ -202,14 +255,23 @@ J=-\frac{1}{n}\sum_{i=1}^{n}
 | Accuracy | Overall correct predictions | How many predictions are correct? | Overall |
 | Precision | Correct predicted positives | Out of predicted fraud cases, how many are fraud? | Predicted YES |
 | Recall | Actual positives correctly identified | Out of all fraud cases, how many did we catch? | Actual YES |
-| F1 Score | Balance of Precision and Recall | Are both metrics good? | Balance |
+| F1 Score | Balance between Precision and Recall | Are both metrics good? | Balance |
 
 ### Confusion Matrix
 
 | Actual / Predicted | Predicted YES | Predicted NO |
 |---|---|---|
 | Actual YES | 🟢 TP – Correct YES | 🔴 FN – Missed YES |
-| Actual NO | 🔴 FP – False alarm | 🟢 TN – Correct NO |
+| Actual NO | 🔴 FP – False Alarm | 🟢 TN – Correct NO |
+
+### Confusion Matrix Memory Tricks
+
+| Term | Easy Meaning | Trick |
+|---|---|---|
+| TP | Actual YES, Predicted YES | Correct YES |
+| TN | Actual NO, Predicted NO | Correct NO |
+| FP | Actual NO, Predicted YES | False alarm |
+| FN | Actual YES, Predicted NO | Missed case |
 
 ### Formula Revision
 
@@ -220,7 +282,7 @@ J=-\frac{1}{n}\sum_{i=1}^{n}
 | Recall | \(\frac{TP}{TP+FN}\) | Found YES / Actual YES |
 | F1 | \(2\times\frac{P\times R}{P+R}\) | Balance |
 
-**🎯 Interview Tricks**
+### 🎯 Interview Tricks
 
 - 📧 Spam detection → Precision can be important.
 - 💳 Fraud detection → Recall can be important.
@@ -246,7 +308,7 @@ J=-\frac{1}{n}\sum_{i=1}^{n}
 | `predict()` | `predict_proba()` |
 |---|---|
 | Returns class label | Returns probability |
-| Example: 1 | Example: [0.12, 0.88] |
+| Example: `1` | Example: `[0.12, 0.88]` |
 | Final decision | Probability estimate |
 
 ## 11. ⚡ Advantages and Disadvantages
@@ -306,41 +368,41 @@ J=-\frac{1}{n}\sum_{i=1}^{n}
 <details>
 <summary>❓ Q1. What does Logistic Regression mainly predict?</summary>
 
-✅ Class probabilities.
+✅ **Answer:** Class probabilities.
 
 </details>
 
 <details>
 <summary>❓ Q2. What does Sigmoid do?</summary>
 
-✅ Converts a real-valued score into a probability between 0 and 1.
+✅ **Answer:** Converts a real-valued score into a probability between 0 and 1.
 
 </details>
 
 <details>
 <summary>❓ Q3. What is the common default threshold?</summary>
 
-✅ 0.5.
+✅ **Answer:** 0.5.
 
 </details>
 
 <details>
 <summary>❓ Q4. Which metric identifies actual positive cases?</summary>
 
-✅ Recall.
+✅ **Answer:** Recall.
 
 </details>
 
 <details>
 <summary>❓ Q5. What does predict_proba() return?</summary>
 
-✅ Probability estimates for each class.
+✅ **Answer:** Probability estimates for each class.
 
 </details>
 
 ### ✅ My Learning Checklist
 
-Track your revision by ticking each topic:
+Track your learning by ticking each topic:
 
 - [ ] 🧠 Understand basic concepts.
 - [ ] ⚖️ Differentiate Linear and Logistic Regression.
@@ -373,12 +435,14 @@ Track your revision by ticking each topic:
 
 **Logistic Regression is a supervised classification algorithm that uses a sigmoid function to convert a linear score into a probability and predict a class.**
 
-### 📚 NEXT CHAPTER
+---
+
+## 📚 NEXT CHAPTER
 
 **Chapter 07 – Evaluation Metrics**
 
 ---
 
 <p align="center">
-  ⭐ <b>Understand → Practice → Revise → Remember</b> ⭐
+  ⭐ <b>UNDERSTAND → PRACTICE → REVISE → REMEMBER</b> ⭐
 </p>
